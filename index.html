@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMART KRUSHI 2.0</title>
+<style>
+body{font-family:Arial,sans-serif;background:#eef7e9;margin:0;padding:20px;text-align:center}
+header{background:#176b35;color:white;padding:22px;border-radius:15px}
+.card{background:white;padding:20px;margin:20px auto;border-radius:15px;max-width:450px}
+select,input,button{padding:12px;margin:10px;width:90%;border-radius:8px}
+button{background:#176b35;color:white;border:0;font-size:16px}
+img{max-width:100%;margin-top:15px;border-radius:10px}
+.note{color:#555;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>🌱 SMART KRUSHI 2.0</h1>
+<p>स्मार्ट शेती, समृद्ध शेतकरी</p>
+</header>
+
+<div class="card">
+<h2>🌿 पीक निवडा</h2>
+<select id="crop">
+<option>कापूस</option>
+<option>सोयाबीन</option>
+<option>तूर</option>
+<option>गहू</option>
+</select>
+
+<h2>📷 पानाचा फोटो निवडा</h2>
+<input type="file" accept="image/*" onchange="showPhoto(event)">
+<img id="preview" style="display:none">
+
+<h3 id="result">तुमचा फोटो येथे दिसेल.</h3>
+<p class="note">AI रोग ओळखण्याची सुविधा पुढील टप्प्यात जोडली जाईल.</p>
+<button onclick="speak()">🔊 मराठीत ऐका</button>
+</div>
+
+<script>
+function showPhoto(event){
+const file=event.target.files[0];
+if(file){
+const img=document.getElementById("preview");
+img.src=URL.createObjectURL(file);
+img.style.display="block";
+document.getElementById("result").innerText="फोटो निवडला आहे!";
+}
+}
+function speak(){
+let msg=new SpeechSynthesisUtterance(
+"स्मार्ट कृषी दोन पॉइंट झिरो मध्ये आपले स्वागत आहे. कृपया पिकाचा फोटो निवडा."
+);
+msg.lang="mr-IN";
+speechSynthesis.speak(msg);
+}
+</script>
+</body>
+</html>
