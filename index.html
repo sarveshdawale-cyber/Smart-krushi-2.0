@@ -1,60 +1,250 @@
+
 <!DOCTYPE html>
 <html lang="mr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SMART KRUSHI 2.0</title>
+
 <style>
-body{font-family:Arial,sans-serif;background:#eef7e9;margin:0;padding:20px;text-align:center}
-header{background:#176b35;color:white;padding:22px;border-radius:15px}
-.card{background:white;padding:20px;margin:20px auto;border-radius:15px;max-width:450px}
-select,input,button{padding:12px;margin:10px;width:90%;border-radius:8px}
-button{background:#176b35;color:white;border:0;font-size:16px}
-img{max-width:100%;margin-top:15px;border-radius:10px}
-.note{color:#555;font-size:14px}
+body {
+  font-family: Arial, sans-serif;
+  background: #eef7e9;
+  margin: 0;
+  padding: 15px;
+  text-align: center;
+  color: #183b24;
+}
+header {
+  background: #176b35;
+  color: white;
+  padding: 22px;
+  border-radius: 15px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  margin: 18px auto;
+  border-radius: 15px;
+  max-width: 550px;
+  box-shadow: 0 2px 8px #0001;
+}
+select, input, button {
+  padding: 12px;
+  margin: 10px 0;
+  width: 95%;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  background: #176b35;
+  color: white;
+  border: none;
+}
+button:active {
+  background: #0d4922;
+}
+.info {
+  background: #e5f4e5;
+  padding: 12px;
+  border-radius: 10px;
+  text-align: left;
+  margin-top: 12px;
+}
+img {
+  max-width: 100%;
+  margin-top: 15px;
+  border-radius: 10px;
+}
+footer {
+  background: #176b35;
+  color: white;
+  padding: 15px;
+  border-radius: 12px;
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <h1>🌱 SMART KRUSHI 2.0</h1>
 <p>स्मार्ट शेती, समृद्ध शेतकरी</p>
+<p>शेतकऱ्यांसाठी डिजिटल मार्गदर्शन केंद्र</p>
 </header>
 
 <div class="card">
 <h2>🌿 पीक निवडा</h2>
-<select id="crop">
-<option>कापूस</option>
-<option>सोयाबीन</option>
-<option>तूर</option>
-<option>गहू</option>
+
+<select id="crop" onchange="showCrop()">
+<option value="">-- पीक निवडा --</option>
+<option value="cotton">कापूस</option>
+<option value="soybean">सोयाबीन</option>
+<option value="tur">तूर</option>
+<option value="wheat">गहू</option>
 </select>
 
+<div id="cropInfo" class="info">
+येथे निवडलेल्या पिकाची माहिती दिसेल.
+</div>
+</div>
+
+<div class="card">
+<h2>🌍 माती मार्गदर्शन</h2>
+<select id="soil" onchange="showSoil()">
+<option value="">-- मातीचा प्रकार निवडा --</option>
+<option value="black">काळी माती</option>
+<option value="medium">मध्यम काळी माती</option>
+<option value="sandy">हलकी / वालुकामय माती</option>
+</select>
+<div id="soilInfo" class="info">
+माती निवडल्यानंतर मार्गदर्शन दिसेल.
+</div>
+</div>
+
+<div class="card">
 <h2>📷 पानाचा फोटो निवडा</h2>
 <input type="file" accept="image/*" onchange="showPhoto(event)">
 <img id="preview" style="display:none">
-
-<h3 id="result">तुमचा फोटो येथे दिसेल.</h3>
-<p class="note">AI रोग ओळखण्याची सुविधा पुढील टप्प्यात जोडली जाईल.</p>
-<button onclick="speak()">🔊 मराठीत ऐका</button>
+<p id="photoResult">तुमचा फोटो येथे दिसेल.</p>
+<p>टीप: ही सुविधा फक्त फोटो दाखवते. रोगाचे AI निदान करत नाही.</p>
 </div>
 
+<div class="card">
+<h2>🛡️ रोग व कीड व्यवस्थापन</h2>
+<div class="info">
+<b>१. पानांवर डाग दिसल्यास</b>
+<p>प्रभावित पानांचे निरीक्षण करा. रोगाचा प्रसार होऊ नये म्हणून शेतातील स्वच्छता ठेवा.</p>
+
+<b>२. पानांचा रंग बदलल्यास</b>
+<p>पाण्याचे प्रमाण, मातीची स्थिती आणि पोषण यांची तपासणी करा.</p>
+
+<b>३. कीड दिसल्यास</b>
+<p>किडीची ओळख निश्चित करा. योग्य सल्ल्यासाठी कृषी अधिकारी किंवा कृषी विज्ञान केंद्राशी संपर्क साधा.</p>
+</div>
+</div>
+
+<div class="card">
+<h2>👨‍🌾 शेतकरी मार्गदर्शन</h2>
+<div class="info">
+<ul>
+<li>पेरणीपूर्वी माती परीक्षण करून घ्या.</li>
+<li>हवामानाचा अंदाज लक्षात घेऊन शेतीची कामे करा.</li>
+<li>पाण्याचा योग्य वापर करा.</li>
+<li>शक्य असल्यास ठिबक सिंचनाचा वापर करा.</li>
+<li>बियाणे निवडताना अधिकृत शिफारशी तपासा.</li>
+<li>शासकीय कृषी योजनांची माहिती अधिकृत स्रोतांकडून घ्या.</li>
+</ul>
+</div>
+</div>
+
+<div class="card">
+<h2>🔊 मराठी आवाज</h2>
+<button onclick="speak()">मराठीत माहिती ऐका</button>
+<button onclick="stopVoice()">आवाज बंद करा</button>
+</div>
+
+<footer>
+<p>SMART KRUSHI 2.0</p>
+<p>तंत्रज्ञान शेतीसाठी, प्रगती शेतकऱ्यांसाठी!</p>
+<p>विदर्भातील शेतकऱ्यांसाठी एक डिजिटल उपक्रम</p>
+</footer>
+
 <script>
-function showPhoto(event){
-const file=event.target.files[0];
-if(file){
-const img=document.getElementById("preview");
-img.src=URL.createObjectURL(file);
-img.style.display="block";
-document.getElementById("result").innerText="फोटो निवडला आहे!";
+const crops = {
+cotton: {
+name: "कापूस",
+season: "खरीप हंगाम",
+soil: "मध्यम ते खोल काळी जमीन",
+water: "गरजेनुसार पाणी द्यावे. पाणी साचू देऊ नये.",
+care: "वेळोवेळी तण, कीड आणि रोगांचे निरीक्षण करावे."
+},
+soybean: {
+name: "सोयाबीन",
+season: "खरीप हंगाम",
+soil: "चांगला निचरा होणारी जमीन",
+water: "अतिरिक्त पाणी साचणार नाही याची काळजी घ्यावी.",
+care: "पेरणीपूर्वी बियाण्यांची गुणवत्ता तपासावी."
+},
+tur: {
+name: "तूर",
+season: "खरीप हंगाम",
+soil: "मध्यम ते खोल जमीन",
+water: "पाण्याचा योग्य निचरा आवश्यक आहे.",
+care: "पिकाचे नियमित निरीक्षण करावे."
+},
+wheat: {
+name: "गहू",
+season: "रब्बी हंगाम",
+soil: "सुपीक आणि पाण्याचा निचरा होणारी जमीन",
+water: "पिकाच्या अवस्थेनुसार पाणी व्यवस्थापन करावे.",
+care: "वेळेवर तण नियंत्रण आणि निरीक्षण करावे."
 }
+};
+
+function showCrop() {
+  const value = document.getElementById("crop").value;
+  const box = document.getElementById("cropInfo");
+
+  if (!value) {
+    box.innerHTML = "येथे निवडलेल्या पिकाची माहिती दिसेल.";
+    return;
+  }
+
+  const c = crops[value];
+  box.innerHTML =
+    "<h3>🌱 " + c.name + "</h3>" +
+    "<p><b>हंगाम:</b> " + c.season + "</p>" +
+    "<p><b>योग्य जमीन:</b> " + c.soil + "</p>" +
+    "<p><b>पाणी व्यवस्थापन:</b> " + c.water + "</p>" +
+    "<p><b>काळजी:</b> " + c.care + "</p>";
 }
-function speak(){
-let msg=new SpeechSynthesisUtterance(
-"स्मार्ट कृषी दोन पॉइंट झिरो मध्ये आपले स्वागत आहे. कृपया पिकाचा फोटो निवडा."
-);
-msg.lang="mr-IN";
-speechSynthesis.speak(msg);
+
+function showSoil() {
+  const value = document.getElementById("soil").value;
+  const box = document.getElementById("soilInfo");
+
+  const soils = {
+    black: "काळी माती ओलावा धरून ठेवते. कापूस, तूर आणि सोयाबीनसाठी योग्य परिस्थिती असू शकते.",
+    medium: "मध्यम काळ्या जमिनीत पिकांची निवड करताना पाण्याचा निचरा आणि माती परीक्षण महत्त्वाचे आहे.",
+    sandy: "हलकी जमिनीत पाण्याचा निचरा जलद होतो. पाणी आणि सेंद्रिय पदार्थांचे व्यवस्थापन महत्त्वाचे आहे."
+  };
+
+  box.innerText = soils[value] || "माती निवडल्यानंतर मार्गदर्शन दिसेल.";
+}
+
+function showPhoto(event) {
+  const file = event.target.files[0];
+  if (file) {
+    const img = document.getElementById("preview");
+    img.src = URL.createObjectURL(file);
+    img.style.display = "block";
+    document.getElementById("photoResult").innerText =
+      "फोटो यशस्वीरीत्या निवडला आहे!";
+  }
+}
+
+function speak() {
+  if (!("speechSynthesis" in window)) {
+    alert("तुमच्या ब्राउझरमध्ये आवाजाची सुविधा उपलब्ध नाही.");
+    return;
+  }
+
+  speechSynthesis.cancel();
+  const msg = new SpeechSynthesisUtterance(
+    "स्मार्ट कृषी दोन पॉइंट झिरो मध्ये आपले स्वागत आहे. येथे तुम्हाला पीक माहिती, माती मार्गदर्शन आणि शेतकरी मार्गदर्शन मिळेल."
+  );
+  msg.lang = "mr-IN";
+  speechSynthesis.speak(msg);
+}
+
+function stopVoice() {
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
 }
 </script>
+
 </body>
 </html>
+
